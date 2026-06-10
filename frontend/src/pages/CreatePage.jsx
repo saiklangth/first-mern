@@ -1,4 +1,6 @@
 import { useState } from "react"
+import { useProductStore } from "../store/product.js"
+import { toast } from "react-toastify"
 
 const CreatePage = () => {
 
@@ -8,8 +10,19 @@ const CreatePage = () => {
     image: "",
   })
 
-  const hdlAddProduct = () => {
-    console.log(newProduct)
+  const { createProduct } = useProductStore()
+
+  const hdlAddProduct = async () => {
+    // console.log(newProduct)
+    const { success, message } = await createProduct(newProduct)
+    // console.log("Success:", success)
+    // console.log("Message:", message)
+    if (!success) {
+      toast.warn(message)
+    } else {
+      toast.success(message)
+    }
+    setNewProduct({ name: "", price: "", image: "" })
   }
 
   return (
